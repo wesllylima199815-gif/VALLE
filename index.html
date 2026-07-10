@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V A L L E - Essência Nordestina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #1a1614; var(--bg-card): #27211e; var(--bg-input): #352c28;
+            --texto-principal): #f5f0eb; var(--texto-mutado): #a89f91;
+            --neon-verde: #00ff7f; --sol-laranja: #ff8c00; --borda: #4f433c;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background-color: #1a1614; background-image: radial-gradient(#4f433c 1px, transparent 1px); background-size: 24px 24px; color: #f5f0eb; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: rgba(39, 33, 30, 0.9); backdrop-filter: blur(12px); min-height: 75px; display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid #4f433c; position: sticky; top: 0; z-index: 100; gap: 16px; }
+        .logo { font-size: 26px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(135deg, #00ff7f, #ff8c00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; white-space: nowrap; text-transform: uppercase; }
+        .centro-header-container { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; max-width: 450px; }
+        .busca-compra-wrapper { position: relative; width: 100%; display: flex; align-items: center; }
+        .busca-compra-wrapper i.fa-search { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #00ff7f; }
+        .busca-compra-wrapper input { width: 100%; background-color: #352c28; border: 1px solid #4f433c; padding: 12px 46px 12px 46px; border-radius: 12px; color: white; font-size: 14px; outline: none; transition: all 0.3s; }
+        .busca-compra-wrapper input:focus { border-color: #00ff7f; box-shadow: 0 0 12px rgba(0, 255, 127, 0.2); }
+        .btn-localizar-busca { position: absolute; right: 12px; background: transparent; border: none; color: #a89f91; cursor: pointer; font-size: 14px; transition: color 0.2s; }
+        .btn-localizar-busca:hover { color: #00ff7f; }
+        .botoes-topo { display: flex; align-items: center; gap: 12px; }
+        .btn-criar-topo { background: linear-gradient(135deg, #00ff7f, #ff8c00); color: #1a1614; border: none; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0, 255, 127, 0.2); transition: transform 0.2s; white-space: nowrap; }
+        .btn-criar-topo:hover { transform: scale(1.03); }
+        .btn-chat-topo { background-color: #27211e; border: 1px solid #4f433c; color: white; padding: 12px; border-radius: 12px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; position: relative; transition: all 0.2s; height: 45px; width: 45px; }
+        .btn-chat-topo:hover { border-color: #00ff7f; color: #00ff7f; }
+        .notificacao-chat { position: absolute; top: -4px; right: -4px; background-color: #ef4444; width: 10px; height: 10px; border-radius: 50%; display: none; }
+        .widget-autenticacao { position: relative; background-color: #352c28; border: 1px solid #4f433c; border-radius: 12px; padding: 6px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.2s ease; height: 45px; }
+        .widget-autenticacao:hover { border-color: #00ff7f; }
+        .avatar-usuario { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #00ff7f, #ff8c00); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #1a1614; font-weight: bold; border: 1px solid #4f433c; background-size: cover; background-position: center; flex-shrink: 0; }
+        .info-usuario-widget { display: flex; flex-direction: column; max-width: 120px; }
+        .info-usuario-widget .status-auth { font-size: 10px; color: #a89f91; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .info-usuario-widget .nome-auth { font-size: 13px; font-weight: 700; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .popup-dropdown { position: absolute; top: 55px; right: 0; width: 300px; background-color: #27211e; border: 1px solid #4f433c; border-radius: 16px; padding: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); display: none; flex-direction: column; gap: 12px; animation: descerFade 0.3s ease-out; z-index: 110; }
+        @keyframes descerFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes subirFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .popup-dropdown h4 { font-size: 16px; font-weight: 700; margin-bottom: 2px; color: #00ff7f; }
+        .popup-dropdown input { width: 100%; background-color: #1a1614; border: 1px solid #4f433c; padding: 10px 12px; border-radius: 8px; color: white; font-size: 13px; outline: none; }
+        .popup-dropdown input:focus { border-color: #00ff7f; }
+        .btn-entrar-submit { background: linear-gradient(135deg, #00ff7f, #ff8c00); color: #1a1614; border: none; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px; }
+        .divisor-social { display: flex; align-items: center; text-align: center; color: #a89f91; font-size: 11px; margin: 4px 0; }
+        .divisor-social::before, .divisor-social::after { content: ''; flex: 1; border-bottom: 1px solid #4f433c; }
+        .divisor-social:not(:empty)::before { margin-right: .5em; } .divisor-social:not(:empty)::after { margin-left: .5em; }
+        .btn-social { width: 100%; padding: 10px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s; }
+        .btn-social:hover { opacity: 0.8; transform: scale(0.98); }
+        .btn-google { background-color: #ffffff; color: #1f2937; }
+        .main-container { display: flex; flex: 1; padding: 32px; gap: 32px; max-width: 1400px; margin: 0 auto; width: 100%; padding-bottom: 100px; }
+        .feed-secao { flex: 2; }
+        .espaco-publicitario { background: linear-gradient(90deg, #27211e 0%, rgba(53, 44, 40, 0.6) 100%); border: 1px dashed #00ff7f; border-radius: 16px; padding: 20px; margin-bottom: 32px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 4px 20px rgba(0, 255, 127, 0.05); }
+        .publi-tag { position: absolute; top: 0; right: 0; background-color: rgba(0, 255, 127, 0.15); color: #00ff7f; font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 4px 12px; border-bottom-left-radius: 12px; letter-spacing: 1px; }
+        .publi-conteudo { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
+        .publi-logo { width: 50px; height: 50px; border-radius: 10px; background-color: #352c28; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #ff8c00; border: 1px solid #4f433c; background-size: cover; background-position: center; flex-shrink: 0; }
+        .publi-texto { min-width: 0; flex: 1; } .publi-texto h4 { font-size: 16px; color: white; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .publi-texto p { font-size: 13px; color: #a89f91; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .btn-publi-action { background-color: transparent; color: #00ff7f; border: 1px solid #00ff7f; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .btn-publi-action:hover { background-color: #00ff7f; color: #1a1614; box-shadow: 0 0 10px rgba(0, 255, 127, 0.4); }
+        .titulo-secao { font-size: 24px; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+        .titulo-secao span { color: #00ff7f; }
+        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+        .card-market { background-color: #27211e; border: 1px solid #4f433c; border-radius: 16px; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .card-market:hover { transform: translateY(-6px); border-color: #00ff7f; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); }
+        .card-img-wrapper { position: relative; width: 100%; aspect-ratio: 1/1; background-color: #352c28; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; display: none; } .card-img-wrapper img.active { display: block; }
+        .tag-categoria { position: absolute; top: 12px; left: 12px; background: rgba(26, 22, 20, 0.8); backdrop-filter: blur(4px); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #00ff7f; border: 1px solid rgba(0, 255, 127, 0.3); z-index: 4; }
+        .card-info { padding: 16px; } .card-preco { font-size: 20px; font-weight: 800; color: white; margin-bottom: 4px; }
+        .card-titulo { font-size: 15px; color: #a89f91; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 12px; }
+        .card-footer { display: flex; justify-content: space-between; font-size: 12px; color: #8c7e75; border-top: 1px solid #4f433c; padding-top: 12px; }
+        .painel-anunciar { flex: 1; background-color: #27211e; border: 1px solid #4f433c; border-radius: 20px; padding: 24px; height: fit-content; position: sticky; top: 110px; }
+        .painel-anunciar h3 { font-size: 20px; margin-bottom: 6px; color: #00ff7f; } .painel-anunciar p { color: #a89f91; font-size: 14px; margin-bottom: 20px; }
+        .busca-venda-wrapper { position: relative; margin-bottom: 20px; } .busca-venda-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #ff8c00; }
+        .busca-venda-wrapper input { width: 100%; background-color: #1a1614; border: 1px solid #4f433c; padding: 14px 16px 14px 44px; border-radius: 12px; color: white; font-size: 14px; outline: none; transition: all 0.3s; }
+        .busca-venda-wrapper input:focus { border-color: #ff8c00; box-shadow: 0 0 12px rgba(255, 140, 0, 0.2); }
+        .form-grupo { margin-bottom: 16px; } .form-grupo label { display: block; font-size: 13px; color: #a89f91; margin-bottom: 6px; font-weight: 500; }
+        .form-grupo input, .form-grupo select, .form-grupo textarea { width: 100%; background-color: #1a1614; border: 1px solid #4f433c; padding: 12px; border-radius: 10px; color: white; outline: none; }
+        .form-grupo textarea { resize: none; height: 80px; }
+        .container-upload-foto { border: 2px dashed #4f433c; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; background-color: #1a1614; transition: all 0.2s; position: relative; }
+        .container-upload-foto:hover { border-color: #00ff7f; } .container-upload-foto input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .upload-placeholder i { font-size: 26px; color: #00ff7f; margin-bottom: 8px; } .upload-placeholder p { font-size: 13px; color: #a89f91; }
+        .grade-previews { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; } .miniatura-preview { position: relative; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; border: 1px solid #4f433c; background-color: #352c28; } .miniatura-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .remover-miniatura { position: absolute; top: 2px; right: 2px; background: rgba(239, 68, 68, 0.9); color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; }
+        .btn-postar { width: 100%; background: linear-gradient(135deg, #00ff7f, #ff8c00); color: #1a1614; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 15px rgba(0, 255, 127, 0.2); text-transform: uppercase; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(26, 22, 20, 0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 20px; }
+        .modal-conteudo { background-color: #27211e; border: 1px solid #4f433c; border-radius: 24px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.8); animation: subirFade 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .modal-pequeno { max-width: 500px; padding: 24px; }
+        .btn-fechar-modal { position: absolute; top: 20px; right: 20px; background: #352c28; border: 1px solid #4f433c; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.2s; }
+        .btn-fechar-modal:hover { border-color: #ef4444; color: #ef4444; }
+        .modal-corpo { display: flex; gap: 24px; padding: 32px; } .modal-col-esquerda { flex: 1; max-width: 400px; } .modal-col-direita { flex: 1.2; display: flex; flex-direction: column; justify-content: space-between; }
+        .modal-galeria-principal { width: 100%; aspect-ratio: 1/1; border-radius: 16px; overflow: hidden; background-color: #1a1614; border: 1px solid #4f433c; position: relative; }
+        .modal-galeria-principal img { width: 100%; height: 100%; object-fit: cover; display: none; } .modal-galeria-principal img.active { display: block; }
+        .modal-infos h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; } .modal-preco { font-size: 28px; font-weight: 900; color: #00ff7f; margin-bottom: 16px; }
+        .modal-descricao { font-size: 15px; color: #a89f91; line-height: 1.6; margin-bottom: 24px; background-color: #1a1614; padding: 16px; border-radius: 12px; border: 1px solid #4f433c; }
+        .modal-meta { display: flex; gap: 16px; font-size: 13px; color: #a89f91; margin-bottom: 24px; } .modal-meta span i { color: #ff8c00; margin-right: 4px; }
+        .opcoes-impulsionar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        .opcao-card { background-color: #1a1614; border: 1px solid #4f433c; border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s; }
+        .opcao-card:hover { border-color: #00ff7f; }
+        @media (max-width: 1024px) { .main-container { flex-direction: column; padding: 16px; } .painel-anunciar { position: static; width: 100%; } }
+        @media (max-width: 900px) { header { height: auto; min-height: auto; flex-wrap: wrap; justify-content: space-between; padding: 16px; } .centro-header-container { order: 3; max-width: 100%; width: 100%; margin-top: 8px; } .botoes-topo { order: 2; } .popup-dropdown { top: 60px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="btn-chat-topo" onclick="alert('Funcionalidade de chat em desenvolvimento.')" title="Minhas Conversas">
+            <i class="fas fa-comments"></i>
+        </button>
+
+        <div class="logo" onclick="resetarApp()">V A L L E</div>
+        
+        <div class="centro-header-container">
+            <div class="busca-compra-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="pesquisaCompra" placeholder="O que você procura no Valle hoje?" onkeyup="buscarNoMarketplace()">
+            </div>
+            <button class="btn-criar-topo" onclick="IrParaAnunciar()"><i class="fas fa-sun"></i> Anunciar</button>
+        </div>
+
+        <div class="botoes-topo">
+            <div class="widget-autenticacao" id="widgetAutenticacao" onclick="togglePopupAutenticacao(event)">
+                <div class="avatar-usuario" id="usuarioAvatar"><i class="fas fa-user"></i></div>
+                <div class="info-usuario-widget">
+                    <span class="status-auth" id="usuarioStatus">Visitante</span>
+                    <span class="nome-auth" id="usuarioNome">Fazer Login</span>
+                </div>
+
+                <div class="popup-dropdown" id="popupLogin" onclick="event.stopPropagation();">
+                    <h4>Entrar no V A L L E</h4>
+                    <button class="btn-social btn-google" onclick="sincronizarRedeSocial('Google')">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="16" height="16" alt="Google">
+                        Entrar com o Google
+                    </button>
+                </div>
+
+                <div class="popup-dropdown" id="popupPerfil" onclick="event.stopPropagation();">
+                    <h4>Meu Painel</h4>
+                    <button class="btn-social" style="background-color: var(--bg-deep); color: white; border: 1px solid var(--borda)" onclick="abrirModalMeusAnuncios()">
+                        <i class="fas fa-box-open" style="color: var(--sol-laranja)"></i> Meus Anúncios
+                    </button>
+                    <button class="btn-social" style="background-color: transparent; color: #ef4444; border: 1px solid #ef4444; margin-top:8px;" onclick="realizarLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Sair da Conta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="feed-secao">
+            <div class="espaco-publicitario" onclick="abrirModalPatrocinio()">
+                <span class="publi-tag">Destaque</span>
+                <div class="publi-conteudo">
+                    <div class="publi-logo"><i class="fas fa-bolt"></i></div>
+                    <div class="publi-texto">
+                        <h4>Quer vender rápido?</h4>
+                        <p>Clique aqui para impulsionar seus anúncios na vitrine do Valle.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="titulo-secao" id="feedTitulo">Achados <span>Recentes</span></div>
+            <div class="grid-produtos" id="vitrine"></div>
+        </div>
+
+        <div class="painel-anunciar" id="secaoAnuncio">
+            <h3>Crie seu Anúncio</h3>
+            <p>Negocie do seu jeito, sem complicação</p>
+
+            <div class="form-grupo">
+                <label>Título Detalhado</label>
+                <input type="text" id="vendaTitulo" placeholder="Ex: Sanfona Letícia 120 Baixos">
+            </div>
+            <div class="form-grupo">
+                <label>Preço (R$)</label>
+                <input type="number" id="vendaPreco" placeholder="0,00">
+            </div>
+            <div class="form-grupo">
+                <label>Categoria</label>
+                <select id="vendaCategoria">
+                    <option value="Eletrônicos">Tecnologia & Eletrônicos 💻</option>
+                    <option value="Veículos">Carros & Motos 🚙</option>
+                    <option value="Aluguel de Casa">Imóveis & Aluguel 🏠</option>
+                    <option value="Cultura">Música & Cultura 🪗</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+            <div class="form-grupo">
+                <label>Cidade / Estado</label>
+                <input type="text" id="vendaLocal" value="Caruaru, PE">
+            </div>
+            <div class="form-grupo">
+                <label>Descrição</label>
+                <textarea id="vendaDescricao" placeholder="Detalhes do seu desapego..."></textarea>
+            </div>
+            <div class="form-grupo">
+                <label>Fotos do Anúncio</label>
+                <div class="container-upload-foto">
+                    <input type="file" id="vendaFoto" accept="image/*" multiple onchange="gerenciarMultiplasImagens(this)">
+                    <div class="upload-placeholder"><i class="fas fa-images"></i><p>Selecione até 5 fotos</p></div>
+                </div>
+                <div class="grade-previews" id="gridPreviewsFotos"></div>
+            </div>
+            <button class="btn-postar" onclick="adicionarNovoAnuncio()">Publicar na Vitrine</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalDetalhes" onclick="fecharModalAoClicarFora(event, 'modalDetalhes')">
+        <div class="modal-conteudo">
+            <button class="btn-fechar-modal" onclick="fecharModalGen('modalDetalhes')"><i class="fas fa-times"></i></button>
+            <div class="modal-corpo">
+                <div class="modal-col-esquerda"><div class="modal-galeria-principal" id="modalGaleria"></div></div>
+                <div class="modal-col-direita">
+                    <div class="modal-infos">
+                        <h2 id="modalTitulo">Título</h2>
+                        <div class="modal-preco" id="modalPrecoText">R$ 0,00</div>
+                        <div class="modal-meta"><span id="modalCat"></span> <span id="modalLocal"></span></div>
+                        <div class="modal-descricao" id="modalDescricaoText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalPatrocinio" onclick="fecharModalAoClicarFora(event, 'modalPatrocinio')">
+        <div class="modal-conteudo modal-pequeno">
+            <button class="btn-fechar-modal" onclick="fecharModalGen('modalPatrocinio')"><i class="fas fa-times"></i></button>
+            <h3>Impulsione seus Anúncios</h3>
+            <p style="color:var(--texto-mutado); font-size:14px; margin-bottom:15px;">Selecione um anúncio para dar destaque total na página principal.</p>
+            <div class="form-grupo">
+                <select id="selectAnuncioPatrocinar"></select>
+            </div>
+            <button class="btn-postar" onclick="confirmarPatrocinio()">Ativar Destaque Grátis</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalMeusAnuncios" onclick="fecharModalAoClicarFora(event, 'modalMeusAnuncios')">
+        <div class="modal-conteudo modal-pequeno">
+            <button class="btn-fechar-modal" onclick="fecharModalGen('modalMeusAnuncios')"><i class="fas fa-times"></i></button>
+            <h3>Meus Anúncios</h3>
+            <div id="listaMeusAnunciosContainer" style="margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        // ATENÇÃO: Importações alteradas para o Realtime Database!
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getDatabase, ref, push, set, onValue, remove, update, query, orderByChild } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getAuth, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC63ldbMkmw4CW5z1GYkMs6nM7q-4qRmrg",
+            authDomain: "valle-7b8c7.firebaseapp.com",
+            databaseURL: "https://valle-7b8c7-default-rtdb.firebaseio.com", // Importante para o Realtime DB funcionar
+            projectId: "valle-7b8c7",
+            storageBucket: "valle-7b8c7.firebasestorage.app",
+            messagingSenderId: "34054162529",
+            appId: "1:34054162529:web:e366efecddfccc9a714220"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+
+        let arrayImagensBase64 = [];
+        let usuarioLogado = null;
+        let bancoProdutos = [];
+
+        // Escuta o Realtime Database em tempo real
+        const produtosRef = query(ref(db, "produtos"), orderByChild("data"));
+        onValue(produtosRef, (snapshot) => {
+            let dadosTemporarios = [];
+            snapshot.forEach((childSnapshot) => {
+                dadosTemporarios.push({ id: childSnapshot.key, ...childSnapshot.val() });
+            });
+            // Como o Realtime DB traz em ordem crescente, invertemos para mostrar os mais recentes primeiro
+            bancoProdutos = dadosTemporarios.reverse();
+            window.atualizarVitrinePrincipal();
+        });
+
+        // Autenticação
+        getRedirectResult(auth)
+        .then((result) => { if (result && result.user) document.getElementById('popupLogin').style.display = 'none'; })
+        .catch((error) => { console.error("Erro no login: ", error); });
+
+        window.sincronizarRedeSocial = (plataforma) => {
+            if(plataforma === 'Google') signInWithRedirect(auth, provider).catch(error => alert("Erro ao conectar: " + error.message));
+        };
+
+        window.realizarLogout = () => { signOut(auth); };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                usuarioLogado = { nome: user.displayName, uid: user.uid, imagemUrl: user.photoURL };
+                const avatarDiv = document.getElementById('usuarioAvatar');
+                avatarDiv.innerHTML = ""; avatarDiv.style.backgroundImage = `url('${usuarioLogado.imagemUrl}')`;
+                document.getElementById('usuarioStatus').innerText = "Conectado"; document.getElementById('usuarioNome').innerText = usuarioLogado.nome.split(" ")[0];
+            } else {
+                usuarioLogado = null;
+                const avatarDiv = document.getElementById('usuarioAvatar');
+                avatarDiv.style.backgroundImage = "none"; avatarDiv.innerHTML = '<i class="fas fa-user"></i>';
+                document.getElementById('usuarioStatus').innerText = "Visitante"; document.getElementById('usuarioNome').innerText = "Fazer Login";
+            }
+            document.getElementById('popupLogin').style.display = 'none'; document.getElementById('popupPerfil').style.display = 'none';
+        });
+
+        // Adicionar Anúncio (Realtime DB)
+        window.adicionarNovoAnuncio = async () => {
+            if (!usuarioLogado || !usuarioLogado.uid) { alert("⚠️ Faça login no topo primeiro!"); window.IrParaAnunciar(); return; }
+            
+            const titulo = document.getElementById('vendaTitulo').value;
+            const preco = parseFloat(document.getElementById('vendaPreco').value);
+            const categoria = document.getElementById('vendaCategoria').value;
+            const local = document.getElementById('vendaLocal').value;
+            const descricao = document.getElementById('vendaDescricao').value;
+
+            if(!titulo || !preco) { alert("Preencha o título e o preço!"); return; }
+
+            let imgs = [...arrayImagensBase64];
+            if(imgs.length === 0) imgs.push("https://picsum.photos/400/400");
+
+            try {
+                const novoAnuncioRef = push(ref(db, "produtos"));
+                await set(novoAnuncioRef, {
+                    nome: titulo, preco: preco, local: local, cat: categoria,
+                    descricao: descricao, imgs: imgs, dono: usuarioLogado.nome,
+                    donoUid: usuarioLogado.uid, patrocinado: false, data: Date.now()
+                });
+                document.getElementById('vendaTitulo').value = ""; document.getElementById('vendaPreco').value = ""; document.getElementById('vendaDescricao').value = ""; window.limparTodasFotos();
+                alert("Anúncio publicado!");
+            } catch (e) { alert("Erro ao salvar: " + e.message); }
+        };
+
+        // Apagar Anúncio (Realtime DB)
+        window.apagarAnuncio = async (id) => {
+            const produtoParaDeletar = bancoProdutos.find(p => p.id === id);
+            if (!usuarioLogado || !produtoParaDeletar || produtoParaDeletar.donoUid !== usuarioLogado.uid) {
+                alert("🚫 Bloqueado: Você não tem permissão para apagar um anúncio que não é seu."); return;
+            }
+
+            if(confirm("Deseja mesmo apagar?")) {
+                try {
+                    await remove(ref(db, "produtos/" + id));
+                    window.fecharModalGen('modalMeusAnuncios');
+                } catch (e) { alert("Erro de permissão no Firebase. As regras impediram a ação."); }
+            }
+        };
+
+        // Impulsionar Anúncio (Realtime DB)
+        window.confirmarPatrocinio = async () => {
+            const id = document.getElementById('selectAnuncioPatrocinar').value;
+            if(!id) return;
+
+            const produtoParaImpulsionar = bancoProdutos.find(p => p.id === id);
+            if (!usuarioLogado || !produtoParaImpulsionar || produtoParaImpulsionar.donoUid !== usuarioLogado.uid) {
+                alert("🚫 Bloqueado: Você não pode impulsionar o anúncio de terceiros."); return;
+            }
+
+            try {
+                await update(ref(db, "produtos/" + id), { patrocinado: true });
+                window.fecharModalGen('modalPatrocinio'); alert("Anúncio impulsionado!");
+            } catch (e) { alert("Erro de permissão no Firebase. Acesso negado."); }
+        };
+
+        // Funções de Interface
+        window.atualizarVitrinePrincipal = (busca = "") => {
+            let dados = bancoProdutos;
+            if(busca) dados = dados.filter(p => p.nome.toLowerCase().includes(busca));
+            
+            const vitrine = document.getElementById('vitrine'); vitrine.innerHTML = "";
+            if(dados.length === 0) { vitrine.innerHTML = "<p style='grid-column:1/-1; text-align:center; color:var(--texto-mutado)'>Nenhum item encontrado.</p>"; return; }
+            
+            dados.forEach(item => {
+                const card = document.createElement('div'); card.className = 'card-market'; card.onclick = () => window.abrirModalDetalhes(item.id);
+                card.innerHTML = `
+                    <div class="card-img-wrapper"><span class="tag-categoria">${item.cat} ${item.patrocinado ? '★' : ''}</span><img src="${item.imgs[0]}" class="active"></div>
+                    <div class="card-info"><div class="card-preco">R$ ${item.preco.toFixed(2)}</div><div class="card-titulo">${item.nome}</div><div class="card-footer"><span><i class="fas fa-map-marker-alt"></i> ${item.local}</span></div></div>`;
+                vitrine.appendChild(card);
+            });
+        };
+
+        window.abrirModalDetalhes = (id) => {
+            const item = bancoProdutos.find(p => p.id === id); if(!item) return;
+            document.getElementById('modalTitulo').innerText = item.nome; document.getElementById('modalPrecoText').innerText = `R$ ${item.preco.toFixed(2)}`;
+            document.getElementById('modalCat').innerText = item.cat; document.getElementById('modalLocal').innerText = item.local;
+            document.getElementById('modalDescricaoText').innerText = item.descricao || "Sem descrição."; document.getElementById('modalGaleria').innerHTML = `<img src="${item.imgs[0]}" class="active">`;
+            window.abrirModalGen('modalDetalhes');
+        };
+
+        window.abrirModalMeusAnuncios = () => {
+            const container = document.getElementById('listaMeusAnunciosContainer'); container.innerHTML = "";
+            const meus = bancoProdutos.filter(p => p.donoUid === usuarioLogado.uid);
+            if(meus.length === 0) container.innerHTML = "<p>Nenhum anúncio criado.</p>";
+            meus.forEach(p => { container.innerHTML += `<div class="opcao-card" style="margin-bottom:8px;"><span>${p.nome}</span><button onclick="apagarAnuncio('${p.id}')" style="background:none; border:none; color:#ef4444; cursor:pointer;"><i class="fas fa-trash"></i></button></div>`; });
+            window.abrirModalGen('modalMeusAnuncios');
+        };
+
+        window.abrirModalPatrocinio = () => {
+            if(!usuarioLogado) { alert("Faça login primeiro!"); return; }
+            const select = document.getElementById('selectAnuncioPatrocinar'); select.innerHTML = "";
+            const meus = bancoProdutos.filter(p => p.donoUid === usuarioLogado.uid);
+            if(meus.length === 0) { alert("Você não tem anúncios para impulsionar."); return; }
+            meus.forEach(p => select.innerHTML += `<option value="${p.id}">${p.nome}</option>`); window.abrirModalGen('modalPatrocinio');
+        };
+
+        window.gerenciarMultiplasImagens = (input) => { Array.from(input.files).forEach(a => { const leitor = new FileReader(); leitor.onload = (e) => { arrayImagensBase64.push(e.target.result); window.atualizarGradePreviews(); }; leitor.readAsDataURL(a); }); };
+        window.atualizarGradePreviews = () => { const grid = document.getElementById('gridPreviewsFotos'); grid.innerHTML = ""; arrayImagensBase64.forEach((b64, i) => { grid.innerHTML += `<div class="miniatura-preview"><button class="remover-miniatura" onclick="removerFotoUnica(${i})">x</button><img src="${b64}"></div>`; }); };
+        window.removerFotoUnica = (i) => { arrayImagensBase64.splice(i, 1); window.atualizarGradePreviews(); };
+        window.limparTodasFotos = () => { arrayImagensBase64 = []; window.atualizarGradePreviews(); };
+        window.buscarNoMarketplace = () => { window.atualizarVitrinePrincipal(document.getElementById('pesquisaCompra').value.toLowerCase()); };
+        window.IrParaAnunciar = () => { document.getElementById('secaoAnuncio').scrollIntoView({ behavior: 'smooth' }); };
+        window.fecharModalGen = (id) => document.getElementById(id).style.display = 'none';
+        window.abrirModalGen = (id) => document.getElementById(id).style.display = 'flex';
+        window.fecharModalAoClicarFora = (e, id) => { if(e.target.classList.contains('modal-overlay')) window.fecharModalGen(id); };
+        window.togglePopupAutenticacao = (e) => { e.stopPropagation(); const pL = document.getElementById('popupLogin'); const pP = document.getElementById('popupPerfil'); if (usuarioLogado) { pL.style.display = 'none'; pP.style.display = pP.style.display === 'flex' ? 'none' : 'flex'; } else { pP.style.display = 'none'; pL.style.display = pL.style.display === 'flex' ? 'none' : 'flex'; } };
+        window.resetarApp = () => { document.getElementById('pesquisaCompra').value = ""; window.atualizarVitrinePrincipal(); };
+
+        document.addEventListener('click', () => { document.getElementById('popupLogin').style.display = 'none'; document.getElementById('popupPerfil').style.display = 'none'; });
+    </script>
+</body>
+</html>
